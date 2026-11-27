@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head><title>Vaani - Telugu Voice Assistant</title></head>
+<body style="text-align:center; font-family:sans-serif; padding:50px;">
+<h1>Vaani 🎙️</h1>
+<p>Telugu lo matladandi!</p>
+<button onclick="start()" style="font-size:30px; padding:20px;">🎤 Mic Nokku</button>
+<p id="out">Meeru em chepparu ikkada vasthundhi...</p>
+<script>
+function start(){
+  const r = new (window.SpeechRecognition||window.webkitSpeechRecognition)();
+  r.lang='te-IN';
+  r.onresult=(e)=>{ document.getElementById('out').innerText = "Meeru: " + e.results[0][0].transcript; };
+  r.start();
+}
+</script>
+</body>
+</html>
